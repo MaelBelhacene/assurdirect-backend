@@ -19,6 +19,12 @@ on:
 permissions:
   contents: read
 
+# Match the repository's SHA-256 object format when actions/checkout runs git init.
+env:
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: init.defaultObjectFormat
+  GIT_CONFIG_VALUE_0: sha256
+
 jobs:
   verify:
     name: Build and test
