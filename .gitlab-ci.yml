@@ -1,0 +1,22 @@
+stages:
+  # À compléter...
+
+variables:
+  DOCKER_IMAGE: "registry.assurdirect.fr/portail-backend:$CI_COMMIT_SHORT_SHA"
+
+# Exemple de job à compléter et enrichir avec les autres jobs du pipeline
+build_app:
+  stage: # À compléter
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+
+# Ajouter ici les jobs pour :
+# - Tests unitaires
+# - Analyse qualité & sécurité (SAST / Détection de secrets)
+# - Construction et push de l'image Docker
+# - Déploiement Staging (automatique sur la branche main)
+# - Déploiement Production (manuel sur la branche main)
